@@ -55,4 +55,4 @@ The same requests could be sent with tools like cURL, but cURL only sends reques
 
 ## Author
 
-Richard Tripodi – Manual QA | Functional Analyst | richardtripodi15@gmail.com
+Matias Tripodi – Manual QA | Functional Analyst – Banking and Fintech | Email: matiasrtripodi@gmail.com
