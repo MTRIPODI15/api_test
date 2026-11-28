@@ -1,18 +1,18 @@
-# BUG-01 – Login with invalid credentials returns 200 OK instead of 401 Unauthorized
+# BUG-01 – El login con credenciales inválidas devuelve 200 OK en lugar de 401 Unauthorized
 
-| Field | Value |
+| Campo | Valor |
 | --- | --- |
 | ID | BUG-01 |
-| Related test case | AUTH-02 |
-| Severity | Minor |
-| Priority | Medium |
+| Caso de prueba relacionado | AUTH-02 |
+| Severidad | Menor |
+| Prioridad | Media |
 | Endpoint | `POST /auth` |
-| Environment | restful-booker.herokuapp.com – Postman – 2026-10-27 |
-| Reported by | Richard Tripodi |
+| Entorno | restful-booker.herokuapp.com – Postman – 2026-10-27 |
+| Reportado por | Matias Tripodi |
 
-## Steps to reproduce
+## Pasos para reproducir
 
-1. Send `POST /auth` with this body:
+1. Enviar `POST /auth` con este body:
 
 ```json
 {
@@ -21,19 +21,19 @@
 }
 ```
 
-## Expected result
+## Resultado esperado
 
-Status `401 Unauthorized`, and no token in the response.
+Status `401 Unauthorized`, y ningún token en la respuesta.
 
-## Actual result
+## Resultado obtenido
 
-Status `200 OK`. No token is returned, so access is not granted.
+Status `200 OK`. No se devuelve ningún token, por lo que no se concede el acceso.
 
-## Impact
+## Impacto
 
-Access is correctly denied, but the status code says the request was successful. Any client or monitoring tool that checks only the status code will treat a failed login as a successful one. This makes failed logins harder to detect, including possible brute-force attempts.
+El acceso se deniega correctamente, pero el código de estado indica que la solicitud fue exitosa. Cualquier cliente o herramienta de monitoreo que solo revise el código de estado va a tratar un login fallido como exitoso. Esto dificulta detectar intentos fallidos de login, incluidos posibles ataques de fuerza bruta.
 
-## Evidence
+## Evidencia
 
-- Newman / Postman result: `expected response to have status code 401 but got 200`
-- Screenshot: [images/BUG-01.png](../images/BUG-01.png)
+- Resultado de Newman / Postman: `expected response to have status code 401 but got 200`
+- Captura de pantalla: [images/BUG-01.png](../images/BUG-01.png)
