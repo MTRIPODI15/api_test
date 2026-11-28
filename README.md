@@ -1,58 +1,59 @@
-# Restful-Booker – API Testing
-API testing project for [Restful-Booker](https://restful-booker.herokuapp.com/apidoc/index.html), a public hotel booking API made for testing practice.
+# Restful-Booker – Testing de API
 
-The tests are written in Postman and run automatically with Newman in GitHub Actions on every push.
+Proyecto de testing de API para [Restful-Booker](https://restful-booker.herokuapp.com/apidoc/index.html), una API pública de reservas hoteleras creada para practicar testing.
 
-## What this project shows
+Las pruebas están escritas en Postman y se ejecutan automáticamente con Newman en GitHub Actions en cada push.
 
-- Testing of a REST API: HTTP methods, status codes, headers and token authentication
-- Validation of the response body: values, data types and response time
-- An end-to-end flow at API level, with data passed between requests using variables
-- Negative tests based on risk: invalid credentials, missing data, invalid dates, actions without permission
-- Continuous integration: the collection runs on every push and creates an HTML report
+## Qué muestra este proyecto
 
-## Contents
+- Testing de una API REST: métodos HTTP, códigos de estado, headers y autenticación por token
+- Validación del cuerpo de la respuesta: valores, tipos de datos y tiempo de respuesta
+- Un flujo end-to-end a nivel de API, con datos pasados entre requests mediante variables
+- Pruebas negativas basadas en riesgos: credenciales inválidas, datos faltantes, fechas inválidas, acciones sin permiso
+- Integración continua: la colección se ejecuta en cada push y genera un reporte HTML
 
-| File | Description |
+## Contenido
+
+| Archivo | Descripción |
 | --- | --- |
-| [TEST_PLAN.md](TEST_PLAN.md) | Scope, approach, risks and criteria |
-| [TEST_CASES.md](TEST_CASES.md) | 14 test cases with expected and actual results |
-| [collection/](collection) | Postman collection and environment |
-| [.github/workflows/api-tests.yml](.github/workflows/api-tests.yml) | GitHub Actions pipeline |
-| [bugs/](bugs) | Bug reports for the defects found |
-| [images/](images) | Screenshots of key results |
+| [TEST_PLAN.md](TEST_PLAN.md) | Alcance, enfoque, riesgos y criterios |
+| [TEST_CASES.md](TEST_CASES.md) | 14 casos de prueba con resultados esperados y obtenidos |
+| [collection/](collection) | Colección de Postman y environment |
+| [.github/workflows/api-tests.yml](.github/workflows/api-tests.yml) | Pipeline de GitHub Actions |
+| [bugs/](bugs) | Reportes de bugs de los defectos encontrados |
+| [images/](images) | Capturas de pantalla de resultados clave |
 
-## Test coverage
+## Cobertura de pruebas
 
-| Folder | Cases | Description |
+| Carpeta | Casos | Descripción |
 | --- | --- | --- |
-| 01 - Health check | 1 | The API is available |
-| 02 - Authentication | 2 | Login with valid and invalid credentials |
-| 03 - Booking E2E flow | 6 | Create, get, update, partial update, delete and verify deletion |
-| 04 - Negative tests | 5 | Invalid data and actions without token |
+| 01 - Health check | 1 | La API está disponible |
+| 02 - Authentication | 2 | Login con credenciales válidas e inválidas |
+| 03 - Booking E2E flow | 6 | Crear, consultar, actualizar, actualizar parcialmente, eliminar y verificar la eliminación |
+| 04 - Negative tests | 5 | Datos inválidos y acciones sin token |
 
-## How to run
+## Cómo ejecutarlo
 
-**In Postman**
+**En Postman**
 
-1. Import the two files from the `collection` folder.
-2. Select the environment **Restful-Booker**.
-3. Open the collection and click **Run**.
+1. Importar los dos archivos de la carpeta `collection`.
+2. Seleccionar el environment **Restful-Booker**.
+3. Abrir la colección y hacer clic en **Run**.
 
-## Results
+## Resultados
 
-**Execution: 2026-10-27 – 14 test cases – 11 passed, 3 failed.**
+**Ejecución: 2026-10-27 – 14 casos de prueba – 11 aprobados, 3 fallidos.**
 
-| Bug | Title | Severity |
+| Bug | Título | Severidad |
 | --- | --- | --- |
-| [BUG-01](bugs/BUG-01.md) | Login with invalid credentials returns 200 instead of 401 | Minor |
-| [BUG-02](bugs/BUG-02.md) | Missing required field returns 500 instead of 400 | Major |
-| [BUG-03](bugs/BUG-03.md) | Booking created with checkout before checkin | Major |
+| [BUG-01](bugs/BUG-01.md) | El login con credenciales inválidas devuelve 200 en lugar de 401 | Menor |
+| [BUG-02](bugs/BUG-02.md) | Un campo obligatorio faltante devuelve 500 en lugar de 400 | Mayor |
+| [BUG-03](bugs/BUG-03.md) | Se crea una reserva con checkout anterior al checkin | Mayor |
 
-## Why Newman
+## Por qué Newman
 
-The same requests could be sent with tools like cURL, but cURL only sends requests: it does not check the responses, share variables between requests or create reports. Newman runs the Postman collection exactly as it is, including all assertions and the E2E flow, so the tests I design in Postman are the same tests that run in the CI pipeline on every push. It also generates an HTML report that is stored as an artifact of each run.
+Las mismas requests podrían enviarse con herramientas como cURL, pero cURL solo envía requests: no valida las respuestas, no comparte variables entre requests ni genera reportes. Newman ejecuta la colección de Postman tal cual está, incluyendo todas las aserciones y el flujo E2E, por lo que las pruebas que diseño en Postman son las mismas que corren en el pipeline de CI en cada push. Además, genera un reporte HTML que se guarda como artefacto de cada ejecución.
 
-## Author
+## Autor
 
-Matias Tripodi – Manual QA | Functional Analyst – Banking and Fintech | Email: matiasrtripodi@gmail.com
+Matias Tripodi – QA Manual | Analista Funcional – Banca y Fintech | Email: matiasrtripodi@gmail.com
