@@ -1,61 +1,61 @@
-# Test Plan – Restful-Booker API
+# Plan de Pruebas – API de Restful-Booker
 
-## 1. Objective
+## 1. Objetivo
 
-Verify that the Restful-Booker API manages bookings correctly authentication, creation, query, update and deletion. Also verify that the API rejects invalid data and actions without permission.
+Verificar que la API de Restful-Booker gestione las reservas correctamente: autenticación, creación, consulta, actualización y eliminación. Además, verificar que la API rechace datos inválidos y acciones sin permiso.
 
-## 2. Scope
+## 2. Alcance
 
-**In scope**
+**Dentro del alcance**
 
 - `GET /ping` – health check
-- `POST /auth` – create token
-- `POST /booking` – create booking
-- `GET /booking/{id}` – get booking
-- `PUT /booking/{id}` – update booking
-- `PATCH /booking/{id}` – partial update
-- `DELETE /booking/{id}` – delete booking
+- `POST /auth` – generar token
+- `POST /booking` – crear reserva
+- `GET /booking/{id}` – consultar reserva
+- `PUT /booking/{id}` – actualizar reserva
+- `PATCH /booking/{id}` – actualización parcial
+- `DELETE /booking/{id}` – eliminar reserva
 
-## 3. Test approach
+## 3. Enfoque de pruebas
 
-- **Reference:** the official API documentation is the contract. When the documentation defines a status code, the test uses that code.
-- **Validation rules:** when the documentation says nothing, the test uses common REST standar.
-- **Checks in every test:** status code and response time (below 5000 ms). Where it applies, also body values and data types.
-- **E2E flow:** the booking ID and the token are saved in variables and used by the next requests.
-- **Independent negative tests:** each negative test creates its own data, so it does not depend on other tests.
+- **Referencia:** la documentación oficial de la API es el contrato. Cuando la documentación define un código de estado, la prueba usa ese código.
+- **Reglas de validación:** cuando la documentación no dice nada, la prueba usa los estándares REST habituales.
+- **Verificaciones en cada prueba:** código de estado y tiempo de respuesta (menor a 5000 ms). Cuando corresponde, también valores y tipos de datos del body.
+- **Flujo E2E:** el ID de la reserva y el token se guardan en variables y se usan en las requests siguientes.
+- **Pruebas negativas independientes:** cada prueba negativa crea sus propios datos, para no depender de otras pruebas.
 
-## 4. Risks
+## 4. Riesgos
 
-| Risk | Impact | Covered by |
+| Riesgo | Impacto | Cubierto por |
 | --- | --- | --- |
-| Invalid credentials are accepted | High – unauthorized access | AUTH-02 |
-| A booking is changed or deleted without permission | High – data loss, fraud | NEG-04, NEG-05 |
-| Saved data is different from sent data | High – wrong bookings for customers | E2E-01, E2E-02 |
-| Bookings with missing or illogical data are created | Medium – wrong data in the system | NEG-02, NEG-03 |
-| Deleted bookings can still be found | Medium – inconsistent data | E2E-06 |
+| Se aceptan credenciales inválidas | Alto – acceso no autorizado | AUTH-02 |
+| Se modifica o elimina una reserva sin permiso | Alto – pérdida de datos, fraude | NEG-04, NEG-05 |
+| Los datos guardados son distintos de los enviados | Alto – reservas incorrectas para los clientes | E2E-01, E2E-02 |
+| Se crean reservas con datos faltantes o ilógicos | Medio – datos incorrectos en el sistema | NEG-02, NEG-03 |
+| Las reservas eliminadas siguen apareciendo | Medio – datos inconsistentes | E2E-06 |
 
-## 5. Test environment
+## 5. Entorno de pruebas
 
-- API: https://restful-booker.herokuapp.com (public demo)
-- Tools: Postman, Newman, GitHub Actions (with Node.js)
-- Test data: created by the tests in each run
+- **API:** https://restful-booker.herokuapp.com (demo pública)
+- **Herramientas:** Postman, Newman, GitHub Actions (con Node.js)
+- **Datos de prueba:** creados por las pruebas en cada ejecución
 
-## 6. Entry criteria
+## 6. Criterios de entrada
 
-- The API answers `GET /ping`
-- The Postman collection and environment are available
+- La API responde a `GET /ping`
+- La colección y el environment de Postman están disponibles
 
-## 7. Exit criteria
+## 7. Criterios de salida
 
-- All test cases were executed
-- Every failed test has a bug report with request and response as evidence
-- Results are documented in TEST_CASES.md
+- Se ejecutaron todos los casos de prueba
+- Cada prueba fallida tiene un reporte de bug con el request y la respuesta como evidencia
+- Los resultados están documentados en TEST_CASES.md
 
-## 8. Defect severity
+## 8. Severidad de defectos
 
-| Severity | Description |
+| Severidad | Descripción |
 | --- | --- |
-| Critical | Security or data loss: unauthorized access, data changed without permission |
-| Major | Business rule not applied, invalid data is saved |
-| Minor | Wrong status code or message, but the result is correct |
-| Trivial | Cosmetic issue |
+| Crítica | Seguridad o pérdida de datos: acceso no autorizado, datos modificados sin permiso |
+| Mayor | Regla de negocio no aplicada, se guardan datos inválidos |
+| Menor | Código de estado o mensaje incorrecto, pero el resultado es correcto |
+| Trivial | Problema estético |
