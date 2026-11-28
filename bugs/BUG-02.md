@@ -1,18 +1,18 @@
-# BUG-02 – Creating a booking without a required field returns 500 instead of 400
+# BUG-02 – Crear una reserva sin un campo obligatorio devuelve 500 en lugar de 400
 
-| Field | Value |
+| Campo | Valor |
 | --- | --- |
 | ID | BUG-02 |
-| Related test case | NEG-02 |
-| Severity | Major |
-| Priority | Medium |
+| Caso de prueba relacionado | NEG-02 |
+| Severidad | Mayor |
+| Prioridad | Media |
 | Endpoint | `POST /booking` |
-| Environment | restful-booker.herokuapp.com – Postman – 2026-10-27 |
-| Reported by | Richard Tripodi |
+| Entorno | restful-booker.herokuapp.com – Postman – 2026-10-27 |
+| Reportado por | Matias Tripodi |
 
-## Steps to reproduce
+## Pasos para reproducir
 
-1. Send `POST /booking` with the headers `Content-Type: application/json` and `Accept: application/json`, and this body (without `firstname`):
+1. Enviar `POST /booking` con los headers `Content-Type: application/json` y `Accept: application/json`, y este body (sin `firstname`):
 
 ```json
 {
@@ -24,19 +24,19 @@
 }
 ```
 
-## Expected result
+## Resultado esperado
 
-Status `400 Bad Request`, with a message that says which field is missing.
+Status `400 Bad Request`, con un mensaje que indique qué campo falta.
 
-## Actual result
+## Resultado obtenido
 
 Status `500 Internal Server Error`.
 
-## Impact
+## Impacto
 
-The API does not validate the request before processing it, and the missing field causes a server error. The client does not know what was wrong with the request. A 500 error also means that invalid input can break the server logic, and these errors create noise in production monitoring.
+La API no valida la solicitud antes de procesarla, y el campo faltante provoca un error del servidor. El cliente no sabe qué estuvo mal en la solicitud. Además, un error 500 significa que una entrada inválida puede romper la lógica del servidor, y estos errores generan ruido en el monitoreo de producción.
 
-## Evidence
+## Evidencia
 
-- Newman / Postman result: `expected response to have status code 400 but got 500`
-- Screenshot: [images/BUG-02.png](../images/BUG-02.png)
+- Resultado de Newman / Postman: `expected response to have status code 400 but got 500`
+- Captura de pantalla: [images/BUG-02.png](../images/BUG-02.png)
