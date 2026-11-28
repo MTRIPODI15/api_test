@@ -1,18 +1,18 @@
-# BUG-03 – A booking is created with a checkout date before the checkin date
+# BUG-03 – Se crea una reserva con fecha de checkout anterior a la de checkin
 
-| Field | Value |
+| Campo | Valor |
 | --- | --- |
 | ID | BUG-03 |
-| Related test case | NEG-03 |
-| Severity | Major |
-| Priority | High |
+| Caso de prueba relacionado | NEG-03 |
+| Severidad | Mayor |
+| Prioridad | Alta |
 | Endpoint | `POST /booking` |
-| Environment | restful-booker.herokuapp.com – Postman – 2026-10-27 |
-| Reported by | Richard Tripodi |
+| Entorno | restful-booker.herokuapp.com – Postman – 2026-10-27 |
+| Reportado por | Matias Tripodi |
 
-## Steps to reproduce
+## Pasos para reproducir
 
-1. Send `POST /booking` with the headers `Content-Type: application/json` and `Accept: application/json`, and these dates:
+1. Enviar `POST /booking` con los headers `Content-Type: application/json` y `Accept: application/json`, y estas fechas:
 
 ```json
 {
@@ -25,19 +25,19 @@
 }
 ```
 
-## Expected result
+## Resultado esperado
 
-Status `400 Bad Request`. The booking is not created.
+Status `400 Bad Request`. La reserva no se crea.
 
-## Actual result
+## Resultado obtenido
 
-Status `200 OK`. The booking is created and saved with the invalid dates (example: booking ID 722).
+Status `200 OK`. La reserva se crea y se guarda con las fechas inválidas (por ejemplo, ID de reserva 722).
 
-## Impact
+## Impacto
 
-The API does not apply a basic business rule. Bookings with impossible dates are saved in the system. This can cause wrong availability, wrong prices for the stay, and problems in every process that uses booking dates (invoices, reports, room assignment).
+La API no aplica una regla de negocio básica. Se guardan reservas con fechas imposibles en el sistema. Esto puede generar disponibilidad incorrecta, precios erróneos para la estadía y problemas en todos los procesos que usan las fechas de la reserva (facturación, reportes, asignación de habitaciones).
 
-## Evidence
+## Evidencia
 
-- Newman / Postman result: `expected response to have status code 400 but got 200` and `expected '{"bookingid":722, ...' to not include 'bookingid'`
-- Screenshot: [images/BUG-03.png](../images/BUG-03.png)
+- Resultado de Newman / Postman: `expected response to have status code 400 but got 200` y `expected '{"bookingid":722, ...' to not include 'bookingid'`
+- Captura de pantalla: [images/BUG-03.png](../images/BUG-03.png)
